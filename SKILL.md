@@ -25,7 +25,7 @@ some core `tsconfig.json` configurations:
 
 Run a TypeScript type check (`tsc --noEmit`) to confirm the code compiles. Do NOT compile to JS unless the user explicitly asks — TAKANA³ compiles the plugin itself.
 
-After completing the code, remember to remind the user to check that the version shown in the editor is the same to installed `@selakz/takana-cubic-plugin-interface` version.
+After completing the code, remember to remind the user to check that the version shown in the editor is the same to installed `@selakz/takana-cubic-plugin-interface` version with its patch value cut. See "ApiVersion" section.
 
 ## Game Objects and the API
 
@@ -175,10 +175,10 @@ The nullable `meta` string on a param controls the input widget shown in the plu
 
 ## ApiVersion
 
-`apiVersion` in `manifest.json` is a semantic version (starts from `"0.1.0"`) declaring which editor API the plugin targets.
+`apiVersion` in `manifest.json` is a semantic version (starts from `"0.1.0"`) declaring which editor API the plugin targets. Its patch is always `0`.
 
 - Plugins created via the editor get the current version written automatically — you normally don't need to touch it.
-- If the user is asking for a plugin from scratch, remember to notice them to get api version from the plugin panel in editor and fill it in `manifest.json` manually after you complete the plugin code.
+- If the user is asking for a plugin from scratch, set the version to the package's version with its patch value cut. For example, if the package's version is `"0.1.x"`, then the apiVersion in manifest should be `"0.1.0"`.
 
 ## Authoring Guidance
 
