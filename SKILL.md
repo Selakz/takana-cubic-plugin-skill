@@ -49,6 +49,8 @@ Key relationships to rely on:
 - `chart.notes` / `chart.tracks` are live `Set` collections maintained by the engine. Use `has()` for identity checks (`chart.notes.has(note)`).
 - Every regular note belongs to exactly one track: `note.track` → `TrackSnapshot`; `track.notes` → the notes on that track (`Iterable<NoteSnapshot>`). Draft notes have no track.
 - Colors are normalized RGBA floats in `{r, g, b, a}` (0–1).
+- The boundary of the stage's horizontal position is ±4.5, the left and right edge of a track usually do not exceed this range. While the boundary of the screen is ±5, and objects beyond this range will not be visible to the camera.
+- Normally, any track should have at least four nodes, two at its start time, two at its end time.
 
 ## The Staging Model: Snapshot, Wrapper, Model, commit()
 
